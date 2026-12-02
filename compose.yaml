@@ -1,0 +1,11 @@
+name: sahel-geodegradation
+services:
+  geodegradation:
+    build: .
+    ports:
+      - "127.0.0.1:8092:8092"
+    volumes:
+      - geodegradation_data:/var/lib/sahel-geodegradation
+volumes:
+  geodegradation_data:
+    name: sahel-geodegradation-data

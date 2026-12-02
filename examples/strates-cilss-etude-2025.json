@@ -1,0 +1,65 @@
+{
+  "archive": "Occupation_Sol_CILSS_New_1km_Pays.tif",
+  "archive_sha256": "88019f4aa0521b617ec43649b34c2cd3d8e82a6c63def02d8dc676f445c880da",
+  "figure": "Carte lulc.png",
+  "figure_sha256": "97c95d94c5c7d7016d95704126a74bb0549dc200e5d6b32c5a94f1f61d4b9a05",
+  "original_resolution_degrees": 0.0089,
+  "source_year": null,
+  "archive_lineage": [
+    "Occupation_Sol_Sahel_Nigeria_7_Pays.tif",
+    "Occupation_Sol_CILSS_1km_Pays.tif",
+    "Occupation_Sol_CILSS_New_1km_Pays.tif"
+  ],
+  "historical_usage": "Somme avec NDVI reclassé dans la trace ArcGIS de Indice_vegetation_Cilss_2025.tif",
+  "legend_validation": {
+    "translation_px": [
+      2.75,
+      1.25
+    ],
+    "matrix_columns_0_through_5": [
+      [
+        52,
+        334,
+        15,
+        263,
+        29,
+        23
+      ],
+      [
+        779,
+        8,
+        53447,
+        5797,
+        338,
+        297
+      ],
+      [
+        1895,
+        256,
+        5871,
+        252038,
+        1675,
+        9258
+      ],
+      [
+        340,
+        21,
+        315,
+        1748,
+        8245,
+        341
+      ],
+      [
+        267,
+        27,
+        271,
+        9775,
+        292,
+        55678
+      ]
+    ]
+  },
+  "legend_comparison": "Contrôle cartographique sur la figure CILSS, calage par graduations et appariement des couleurs de la légende. Les cinq diagonales dominent chaque ligne. Ce contrôle n’est pas une mesure de précision terrain.",
+  "esri_limitation": "Rangeland réunit plusieurs types. Aucun transfert unique Esri/IO 11 vers une strate.",
+  "missing_rule": "Code 0, NoData source et valeurs hors polygone masqués, sans comblement."
+}

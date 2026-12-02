@@ -1,0 +1,17 @@
+{
+  "scope": "RF Local V1 Niger",
+  "verification": {
+    "co_registered_cells": 1451248,
+    "matching_hwsd_unit_cells": 1451248,
+    "matching_encoded_cells_per_factor": 1451248,
+    "attribute_reference": "Niger/Input/MNT/Extract_bil21.tif.vat.dbf",
+    "raw_attribute_rule": "minimum SEQ for MU_GLOBAL; empty non-soil attributes become 0",
+    "encoding_reference": "CRASTE_LF/Texture.tif, Granulo.tif and AWC.tif",
+    "note": "These are RF encodings verified on the archived Niger footprint. They are separate from the multicriteria classes."
+  },
+  "fields": {
+    "texture": {"attribute": "T_USDA_TEX_CLASS", "codes": {"0": 0, "3": 6, "9": 1, "10": 5, "11": 4, "12": 3, "13": 2}},
+    "granulo": {"attribute": "T_GRAVEL", "codes": {"0": 0, "4": 2, "5": 8, "7": 4, "8": 9, "9": 6, "10": 10, "11": 11, "14": 7, "18": 3, "20": 13, "23": 5, "26": 1, "27": 12}},
+    "awc": {"attribute": "AWC_CLASS", "codes": {"0": 0, "1": 4, "2": 6, "3": 3, "5": 5, "6": 1, "7": 2}}
+  }
+}

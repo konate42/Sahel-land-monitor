@@ -1,0 +1,57 @@
+{
+  "job": "2a3d3583254b4383bb948542df83dfcd",
+  "bounds": [
+    [
+      13.710903799162729,
+      12.799500000000114
+    ],
+    [
+      14.486749999999963,
+      13.629094164884492
+    ]
+  ],
+  "classes": [
+    [
+      1,
+      "Eau observée les 12 mois",
+      "#155587",
+      370.3
+    ],
+    [
+      2,
+      "Eau saisonnière confirmée",
+      "#5baed4",
+      575.52
+    ],
+    [
+      3,
+      "Eau confirmée · saisonnalité indéterminée",
+      "#397eaa",
+      424.62
+    ],
+    [
+      4,
+      "Données pédologiques insuffisantes (NI)",
+      "#818995",
+      884.68
+    ],
+    [
+      5,
+      "Dunes et sables mobiles (DS)",
+      "#b4772d",
+      350.91
+    ],
+    [
+      6,
+      "WR · eau non détectée en 2024",
+      "#a0a7b0",
+      1062.81
+    ],
+    [
+      7,
+      "WR · eau non confirmée, observations incomplètes",
+      "#bec4cc",
+      739.54
+    ]
+  ]
+}

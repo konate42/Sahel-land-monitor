@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sahel GeoDegradation</title>
+  <link rel="stylesheet" href="/assets/leaflet.css">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/leaflet.js"></script>
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <strong>Sahel GeoDegradation</strong>
+    </a>
+    <span class="topbar-label">Analyse de la dégradation des terres</span>
+  </header>
+  <main class="workspace">
+    <nav class="navigation" aria-label="Navigation principale">
+      <div class="nav-links">
+        <button type="button" data-view="dashboard" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Tableau de bord</button>
+        <button type="button" data-view="analysis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14M9 4v6m6-1v6m-5-1v6"/></svg>Analyses</button>
+        <button type="button" data-view="results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M9 15v-4m4 4V8m4 7V5"/></svg>Résultats</button>
+        <button type="button" data-view="comparison"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 3v18m-5-7 2-2-2-2m10 0-2 2 2 2"/></svg>Comparaison</button>
+        <button type="button" data-view="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7m-1-7V5m0 5h5m3-3v5l3 2"/></svg>Historique</button>
+      </div>
+    </nav>
+    <div class="content">
+      <div class="page-heading">
+        <div><h1 id="page-title">Tableau de bord</h1><p id="page-description">Zone d’étude originale du Niger</p></div>
+        <button type="button" class="primary" data-go="analysis">Nouvelle analyse</button>
+      </div>
+      <div class="workbench">
+        <section class="map-card" aria-labelledby="map-heading">
+          <div class="map-toolbar">
+            <h2 id="map-heading">Carte de la zone d’étude</h2>
+            <div class="actions">
+              <button type="button" id="map-fit" class="icon-button" title="Recentrer la carte" aria-label="Recentrer la carte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/><circle cx="12" cy="12" r="3"/></svg></button>
+              <button type="button" id="map-diagnostic" aria-pressed="false" aria-controls="diagnostic-legend" disabled>Diagnostic des zones non classées</button>
+              <button type="button" id="reset-zone">Revenir à la zone standard</button>
+              <button type="button" id="map-basemap" aria-pressed="true">Fond de carte</button>
+            </div>
+          </div>
+          <div class="map-body">
+            <div id="map" aria-label="Carte interactive de la zone d’étude"></div>
+            <section id="diagnostic-legend" hidden aria-labelledby="diagnostic-heading">
+              <h3 id="diagnostic-heading">Diagnostic des zones non classées</h3>
+              <div id="diagnostic-content" aria-live="polite"></div>
+            </section>
+          </div>
+          <div class="map-footer"><span id="map-caption">Zone d’étude originale du Niger</span><span id="map-coordinates" aria-hidden="true"></span></div>
+        </section>
+        <aside class="panel" aria-label="Panneau de travail">
+          <section data-panel="dashboard">
+            <h2>Cartes publiées</h2>
+            <p class="muted">Choisir une année pour consulter sa carte et ses exports.</p>
+            <div id="national-maps" class="year-options" aria-label="Années publiées"></div>
+            <button id="experimental" type="button" hidden>Afficher la carte expérimentale 2025</button>
+            <div id="dashboard-summary" aria-live="polite">
+              <p class="muted">Chargement des cartes publiées…</p>
+            </div>
+          </section>
+          <section data-panel="analysis" hidden>
+            <h2>Configurer l’analyse</h2>
+            <label for="year">Année d’analyse</label>
+            <input id="year" type="number" min="2012" max="2100" value="2025" list="available-years" required>
+            <datalist id="available-years"></datalist>
+            <p id="catalog" class="muted"></p>
+            <p class="muted">NDVI et pluies du 1er mai au 31 octobre.</p>
+            <div class="panel-section">
+              <h3>Zone d’étude</h3>
+              <label for="import" class="file-label">Importer un GeoJSON ou un shapefile ZIP</label>
+              <input id="import" type="file" accept=".geojson,.json,.zip">
+              <p id="zone" role="status">Chargement de la zone standard…</p>
+            </div>
+            <div class="actions"><button id="source-check" type="button" disabled>Vérifier les sources</button><button id="run" class="primary" type="button" disabled>Lancer l’analyse</button></div>
+            <p id="source-status" role="status"></p>
+            <button id="historical" type="button" hidden disabled>Reproduire le RF historique 2025</button>
+          </section>
+          <section data-panel="results" hidden>
+            <h2>Résultats d’analyse</h2>
+            <p id="result-empty" class="muted">Lancez une analyse ou ouvrez un résultat depuis l’historique.</p>
+            <div id="results"></div>
+          </section>
+          <section data-panel="comparison" id="comparison" hidden aria-labelledby="comparison-heading">
+            <h2 id="comparison-heading">Comparer les années</h2>
+            <p id="comparison-loading" role="status">Chargement des cartes comparatives…</p>
+            <div id="comparison-controls" hidden>
+              <label for="comparison-pair">Période</label>
+              <select id="comparison-pair"><option value="2024-2025">2024–2025</option><option value="2025-2026">2025–2026</option></select>
+              <label for="comparison-mode">Affichage</label>
+              <select id="comparison-mode"><option value="swipe">Cartes côte à côte</option><option value="changes">Changements de classe</option></select>
+              <div id="comparison-swipe"><label for="comparison-slider">Séparation des deux cartes</label><input type="range" id="comparison-slider" min="0" max="100" value="50"></div>
+              <p id="comparison-caption" role="status"></p>
+              <div id="comparison-results"></div>
+            </div>
+          </section>
+          <section data-panel="history" hidden>
+            <h2>Historique des analyses</h2>
+            <p id="history-feedback" class="muted" role="status">Chargement de l’historique…</p>
+            <div id="history" hidden>
+              <label for="saved-job">Analyses enregistrées</label>
+              <select id="saved-job"><option value="">Choisir une analyse</option></select>
+              <div class="actions">
+                <button id="history-previous" type="button" hidden>Analyses plus récentes</button>
+                <button id="history-next" type="button" hidden>Analyses plus anciennes</button>
+              </div>
+            </div>
+          </section>
+          <section id="job-monitor" class="monitor" hidden aria-labelledby="status-heading">
+            <div class="monitor-heading"><h2 id="status-heading">Suivi de l’analyse</h2><span id="progress-label"></span></div>
+            <progress id="progress" max="100" value="0" aria-label="Progression"></progress>
+            <p id="status" role="status"></p>
+            <button id="resume" type="button" hidden>Reprendre l’analyse</button>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

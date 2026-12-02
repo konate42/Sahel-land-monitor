@@ -1,0 +1,69 @@
+name: sahel-geodegradation-server
+services:
+  geodegradation:
+    build: .
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: ${SAHEL_CPUS:-4}
+    mem_limit: ${SAHEL_RAM:-8g}
+    stop_grace_period: 3m
+    environment:
+      SAHELGEO_REQUIRE_USER: "1"
+      SAHELGEO_MAX_ACTIVE_JOBS: ${SAHEL_MAX_ACTIVE:-8}
+      SAHELGEO_MIN_FREE_GIB: ${SAHEL_MIN_FREE_GIB:-15}
+      SAHELGEO_REVISED_CONFIG: /app/deploy/recette.json
+      SAHELGEO_ARCHIVES: /app/deploy/archives.json
+      SAHELGEO_CACHE: /srv/cache
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    volumes:
+      - type: bind
+        source: ${SAHEL_STATE:-./server-state}/data
+        target: /var/lib/sahel-geodegradation
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${SAHEL_STATE:-./server-state}/cache
+        target: /srv/cache
+        bind: {create_host_path: false}
+      - ./evidence:/app/evidence:ro
+      - ./deploy:/app/deploy:ro
+      - ./examples:/app/examples:ro
+      - type: bind
+        source: ${SAHEL_ARCHIVES:?Renseigner le dossier des archives}
+        target: /srv/archives
+        read_only: true
+        bind: {create_host_path: false}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8092/livez',timeout=3).close()"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    logging: &logs
+      driver: json-file
+      options: {max-size: "20m", max-file: "5"}
+  gateway:
+    image: caddy:2.10
+    restart: unless-stopped
+    depends_on:
+      geodegradation:
+        condition: service_healthy
+    ports:
+      - "${SAHEL_BIND:-127.0.0.1}:8443:8443"
+    environment:
+      SAHEL_HOST: ${SAHEL_HOST:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${SAHEL_STATE:-./server-state}/users.caddy:/etc/caddy/users.caddy:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    logging: *logs
+volumes:
+  caddy-data:
+  caddy-config:
+

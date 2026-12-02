@@ -1,0 +1,6 @@
+data/
+evidence/
+examples/
+.venv/
+**/__pycache__/
+server-state/

@@ -1,0 +1,10 @@
+{
+  "ndvi_dir": "D:/STAGE_AGRHYMET/ESSAIE-AGRHYMET/CILSS1/NDVI_CHIRPS/NDVI2025",
+  "lulc_dir": "D:/STAGE_AGRHYMET/ESSAIE-AGRHYMET/Niger/Input/Occupation-du-sol",
+  "landscan-global-2024.tif": "D:/STAGE_AGRHYMET/ESSAIE-AGRHYMET/Niger/Input/landscan-global-2024-assets/landscan-global-2024.tif",
+  "hwsd12-units.tif": "D:/STAGE_AGRHYMET/ESSAIE-AGRHYMET/Niger/Input/HWSD_RASTER/hwsd.bil",
+  "hwsd12-components.csv": "D:/STAGE_AGRHYMET/ESSAIE-AGRHYMET/HWSD_DATA.csv",
+  "dem-30m.tif": "D:/STAGE_AGRHYMET/ESSAIE-AGRHYMET/Niger/Input/MNT/MNTpar2_Clip1.tif",
+  "hydro-dem-30m.tif": "D:/STAGE_AGRHYMET/ESSAIE-AGRHYMET/Niger/Input/MNT/MNT-par-2.tif"
+}
+

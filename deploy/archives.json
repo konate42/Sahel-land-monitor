@@ -1,0 +1,8 @@
+{
+  "ndvi_dir": "/srv/archives/ndvi",
+  "landscan-global-2024.tif": "/srv/archives/landscan-global-2024.tif",
+  "hwsd12-units.tif": "/srv/archives/hwsd/hwsd.bil",
+  "hwsd12-components.csv": "/srv/archives/hwsd/HWSD_DATA.csv",
+  "dem-30m.tif": "/srv/archives/mnt/MNTpar2_Clip1.tif",
+  "hydro-dem-30m.tif": "/srv/archives/mnt/MNT-par-2.tif"
+}

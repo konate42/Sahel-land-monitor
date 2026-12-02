@@ -1,0 +1,9 @@
+{
+  "reference": "../evidence/niger-complet-2025-revise",
+  "cover": "D:/STAGE_AGRHYMET/ESSAIE-AGRHYMET/CILSS1/Occupation_Sol_CILSS_New_1km_Pays.tif",
+  "cover_evidence": "strates-cilss-etude-2025.json",
+  "cache": "../../../work/cache",
+  "engine": "../../../work/D8Disk.exe",
+  "engine_sha256": "51d9ad47962ec6bd134934976d7e8c91f1bce5a90a32e162fd290f74126999a2",
+  "slope_baseline": "../evidence/niger-complet-2025"
+}
